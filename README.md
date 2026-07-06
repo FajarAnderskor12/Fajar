@@ -1,50 +1,150 @@
-# Welcome to your Expo app 👋
+# Profil Mahasiswa UYM
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplikasi mobile **Profil Pribadi Mahasiswa** berbasis **React Native + Expo SDK 54** dengan fitur **Dark Mode**, animasi **Reanimated**, dan modul **Praktikum (Recipe)** dari DummyJSON API.
 
-## Get started
+## Deskripsi
 
-1. Install dependencies
+Aplikasi ini menampilkan profil mahasiswa Universitas Yatsi Madani (UYM) meliputi dashboard ringkasan, biodata, riwayat pendidikan, aktivitas harian, CV profesional, dan modul praktikum resep. Semua data profil disimpan lokal; session login dan preferensi tema disimpan dengan AsyncStorage.
 
-   ```bash
-   npm install
-   ```
+**Mahasiswa:** Muhamad Fajar Ilhami — NIM `23050802`
 
-2. Start the app
+## Fitur
 
-   ```bash
-   npx expo start
-   ```
+- Splash Screen dengan animasi Fade In (2 detik)
+- Login dengan validasi NIM (8 digit) + password + AsyncStorage session
+- **Dashboard Home** — sapaan, ringkasan jadwal, shortcut, statistik, pull-to-refresh
+- Bottom Tab Navigation: **Home, Biodata, Pendidikan, Aktivitas, Praktikum**
+- Edit data: biodata, pendidikan, aktivitas, CV
+- Upload foto profil (expo-image-picker)
+- **Preview CV** di layar sebelum download (`/cv-preview`)
+- Download CV sebagai PDF (expo-print + expo-sharing)
+- **QR Code profil** — NIM & kontak (share cepat)
+- **Export / Import data** backup JSON
+- **Ganti password** dengan validasi ketat (huruf + angka, min. 8 karakter)
+- **Pengingat jadwal** via notifikasi lokal (expo-notifications)
+- Empty state informatif pada Aktivitas & Dashboard
+- Dark Mode toggle dengan persistensi AsyncStorage
+- Logout dari header (kanan atas)
+- Reset data ke default (halaman Tentang)
+- Animasi Reanimated (Fade In, Slide Up, Scale Press)
+- Linear Gradient Header
+- Search Bar pada halaman Aktivitas
+- Modul Praktikum — Featured Recipe + Grid + Detail (DummyJSON API)
+- Responsive untuk Android & iOS (Expo Go)
 
-In the output, you'll find options to open the app in a
+## Navigasi
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+| Tab / Layar | Keterangan |
+|-------------|------------|
+| **Home** | Dashboard — profil ringkas, jadwal berikutnya, akses cepat |
+| **Biodata** | Data pribadi lengkap + CV + share profil |
+| **Pendidikan** | Timeline riwayat pendidikan |
+| **Aktivitas** | Jadwal harian + pencarian |
+| **Praktikum** | Featured recipe + kategori + link ke grid |
+| **Tentang** | Info aplikasi, pengingat jadwal, ganti password, export/import, reset data |
+| **Edit** | `/edit/biodata`, `/edit/education`, `/edit/activities`, `/edit/cv` |
+| **CV Preview** | `/cv-preview` — pratinjau CV sebelum download |
+| **Ganti Password** | `/change-password` |
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Setelah login atau splash, aplikasi membuka tab **Home** (`/(tabs)`).
 
-## Get a fresh project
+## Struktur Folder
 
-When you're ready, run:
+```
+app/
+  index.tsx               # Splash screen
+  login.tsx               # Login
+  _layout.tsx             # Root layout (providers)
+  (tabs)/
+    index.tsx             # Dashboard Home
+    biodata.tsx           # Biodata + CV
+    education.tsx         # Riwayat pendidikan
+    activities.tsx        # Aktivitas harian
+    praktikum.tsx         # Featured recipe (praktikum)
+    recipe.tsx            # Grid semua resep (hidden tab)
+    about.tsx             # Tentang aplikasi (hidden tab)
+    cv.tsx                # Redirect ke biodata
+    logout.tsx            # Logout handler (hidden tab)
+  edit/
+    biodata.tsx
+    education.tsx
+    activities.tsx
+    cv.tsx
+  cv-preview.tsx          # Preview CV
+  change-password.tsx     # Ganti password
+  recipe/[id].tsx         # Detail resep
 
-```bash
-npm run reset-project
+components/               # Header, Button, EmptyState, ProfileQrModal, dll.
+context/                  # ThemeContext, DataContext
+hooks/                    # useTheme, useRequireAuth
+services/                 # storage, dataStorage, authPassword, notifications
+utils/                    # generateCvPdf, downloadCvPdf, dataBackup
+constants/                # color.ts, layout.ts
+data/                     # profile, education, activities, cv, settings
+assets/images/            # Logo, foto profil
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Cara Instalasi
 
-## Learn more
+```bash
+npm install
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+## Cara Menjalankan
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npx expo start
+```
 
-## Join the community
+Scan QR code dengan **Expo Go** di perangkat Android/iOS.
 
-Join our community of developers creating universal apps.
+```bash
+npm run android   # Android emulator
+npm run ios       # iOS simulator
+npm run web       # Web browser
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Login Demo
+
+| Field    | Value        |
+|----------|--------------|
+| Username | `23050802`   |
+| Password | `23050802` (default) |
+
+Password default = NIM. Setelah diganti via **Tentang → Ganti Password**, password baru harus minimal 8 karakter, mengandung huruf dan angka.
+
+## Dependency Utama
+
+| Package | Fungsi |
+|---------|--------|
+| expo ~54 | Framework |
+| expo-router | Navigasi file-based |
+| expo-linear-gradient | Gradient header |
+| expo-image-picker | Upload foto profil |
+| expo-print | Generate PDF CV |
+| expo-sharing | Share / download PDF & backup |
+| expo-notifications | Pengingat jadwal aktivitas |
+| expo-document-picker | Import backup JSON |
+| expo-file-system | Export backup JSON |
+| react-native-webview | Preview CV HTML |
+| react-native-qrcode-svg | QR code profil |
+| @react-native-async-storage/async-storage | Session & data lokal |
+| react-native-reanimated | Animasi |
+| axios | API Recipe (DummyJSON) |
+
+## Screenshot
+
+> Tambahkan screenshot setelah menjalankan aplikasi di perangkat.
+
+| Splash | Login | Home | Biodata |
+|--------|-------|------|---------|
+| _screenshot_ | _screenshot_ | _screenshot_ | _screenshot_ |
+
+| Pendidikan | Aktivitas | Praktikum | Tentang |
+|------------|-----------|-----------|---------|
+| _screenshot_ | _screenshot_ | _screenshot_ | _screenshot_ |
+
+## Author
+
+**Muhamad Fajar Ilhami**  
+Universitas Yatsi Madani (UYM) — 2026
